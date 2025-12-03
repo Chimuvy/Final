@@ -1,7 +1,7 @@
 using System.Data.Entity;
-using EF_apellidosynombre.Models;
+using EF_ChanganaAlexis.Models;
 
-namespace EF_apellidosynombre.Models
+namespace EF_ChanganaAlexis.Models
 {
     public class MarketContext : DbContext
     {

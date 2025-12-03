@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 
-namespace EF_apellidosynombre.Models
+namespace EF_ChanganaAlexis.Models
 {
     public class Categoria
     {
