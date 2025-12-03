@@ -1,0 +1,33 @@
+@{
+    ViewBag.Title = "Inicio";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="jumbotron">
+    <h1>MARKET</h1>
+    <p class="lead">Bienvenido a la aplicación de gestión de MARKET. Desde aquí podrás gestionar los productos, categorías y proveedores.</p>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <h2>Productos</h2>
+        <p>
+            Aquí podrás crear, editar, eliminar y ver los productos de la tienda.
+        </p>
+        <p><a class="btn btn-default" href="@Url.Action("Index", "Producto")">Ir a Productos &raquo;</a></p>
+    </div>
+    <div class="col-md-4">
+        <h2>Categorías</h2>
+        <p>
+            Aquí podrás gestionar las categorías de los productos.
+        </p>
+        <p><a class="btn btn-default" href="@Url.Action("Index", "Categoria")">Ir a Categorías &raquo;</a></p>
+    </div>
+    <div class="col-md-4">
+        <h2>Proveedores</h2>
+        <p>
+            Aquí podrás gestionar los proveedores de los productos.
+        </p>
+        <p><a class="btn btn-default" href="@Url.Action("Index", "Proveedor")">Ir a Proveedores &raquo;</a></p>
+    </div>
+</div>
