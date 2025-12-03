@@ -1,0 +1,21 @@
+@{
+    ViewBag.Title = "Buscar Productos";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Buscar Productos</h2>
+
+@using (Html.BeginForm("Buscar", "Producto", FormMethod.Post, new { @class = "form-inline" }))
+{
+    <div class="form-group mb-2">
+        <label for="nombreCategoria" class="sr-only">Nombre de Categoría</label>
+        <input type="text" name="nombreCategoria" class="form-control" placeholder="Nombre de Categoría">
+    </div>
+    <div class="form-group mx-sm-3 mb-2">
+        <label for="nombreProveedor" class="sr-only">Nombre de Proveedor</label>
+        <input type="text" name="nombreProveedor" class="form-control" placeholder="Nombre de Proveedor">
+    </div>
+    <button type="submit" class="btn btn-primary mb-2">Buscar</button>
+}
+<br />
+@Html.ActionLink("Volver a la Lista", "Index", null, new { @class = "btn btn-default" })

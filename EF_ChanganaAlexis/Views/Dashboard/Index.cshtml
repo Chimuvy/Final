@@ -1,0 +1,86 @@
+@model EF_ChanganaAlexis.Models.DashboardViewModel
+
+@{
+    ViewBag.Title = "Dashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Dashboard</h2>
+
+@using (Html.BeginForm("Index", "Dashboard", FormMethod.Get, new { @class = "form-inline" }))
+{
+    <div class="form-group mb-2">
+        @Html.Label("Categoría", new { @class = "mr-2" })
+        @Html.DropDownListFor(m => m.SelectedCategoriaId, Model.Categorias, "Seleccione una categoría", new { @class = "form-control" })
+    </div>
+    <div class="form-group mx-sm-3 mb-2">
+        @Html.Label("Producto", new { @class = "mr-2" })
+        @Html.DropDownListFor(m => m.SelectedProductoId, Model.Productos, "Seleccione un producto", new { @class = "form-control" })
+    </div>
+    <div class="form-group mx-sm-3 mb-2">
+        @Html.Label("Proveedor", new { @class = "mr-2" })
+        @Html.DropDownListFor(m => m.SelectedProveedorId, Model.Proveedores, "Seleccione un proveedor", new { @class = "form-control" })
+    </div>
+    <button type="submit" class="btn btn-primary mb-2">Mostrar</button>
+}
+
+<hr />
+
+<div class="row">
+    <div class="col-md-4">
+        <h3>Categoría Seleccionada</h3>
+        @if (Model.SelectedCategoria != null)
+        {
+            <dl>
+                <dt>@Html.DisplayNameFor(m => m.SelectedCategoria.NombreCategoria)</dt>
+                <dd>@Model.SelectedCategoria.NombreCategoria</dd>
+            </dl>
+        }
+        else
+        {
+            <p>No se ha seleccionado ninguna categoría.</p>
+        }
+    </div>
+    <div class="col-md-4">
+        <h3>Producto Seleccionado</h3>
+        @if (Model.SelectedProducto != null)
+        {
+            <dl>
+                <dt>@Html.DisplayNameFor(m => m.SelectedProducto.NombreProducto)</dt>
+                <dd>@Model.SelectedProducto.NombreProducto</dd>
+                <dt>@Html.DisplayNameFor(m => m.SelectedProducto.PrecioUnidad)</dt>
+                <dd>@Model.SelectedProducto.PrecioUnidad</dd>
+                <dt>@Html.DisplayNameFor(m => m.SelectedProducto.UnidadesEnExistencia)</dt>
+                <dd>@Model.SelectedProducto.UnidadesEnExistencia</dd>
+                <dt>@Html.DisplayNameFor(m => m.SelectedProducto.FechaVenc)</dt>
+                <dd>@Model.SelectedProducto.FechaVenc</dd>
+            </dl>
+        }
+        else
+        {
+            <p>No se ha seleccionado ningún producto.</p>
+        }
+    </div>
+    <div class="col-md-4">
+        <h3>Proveedor Seleccionado</h3>
+        @if (Model.SelectedProveedor != null)
+        {
+            <dl>
+                <dt>@Html.DisplayNameFor(m => m.SelectedProveedor.NombreProveedor)</dt>
+                <dd>@Model.SelectedProveedor.NombreProveedor</dd>
+                <dt>@Html.DisplayNameFor(m => m.SelectedProveedor.Direccion)</dt>
+                <dd>@Model.SelectedProveedor.Direccion</dd>
+                <dt>@Html.DisplayNameFor(m => m.SelectedProveedor.Ciudad)</dt>
+                <dd>@Model.SelectedProveedor.Ciudad</dd>
+                <dt>@Html.DisplayNameFor(m => m.SelectedProveedor.Pais)</dt>
+                <dd>@Model.SelectedProveedor.Pais</dd>
+                <dt>@Html.DisplayNameFor(m => m.SelectedProveedor.Telefono)</dt>
+                <dd>@Model.SelectedProveedor.Telefono</dd>
+            </dl>
+        }
+        else
+        {
+            <p>No se ha seleccionado ningún proveedor.</p>
+        }
+    </div>
+</div>

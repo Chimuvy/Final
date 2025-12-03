@@ -1,0 +1,72 @@
+@model IEnumerable<EF_ChanganaAlexis.Models.Producto>
+
+@{
+    ViewBag.Title = "Productos";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Productos</h2>
+
+<p>
+    @Html.ActionLink("Crear Nuevo", "Create", null, new { @class = "btn btn-primary" })
+    @Html.ActionLink("Buscar por Categoría o Proveedor", "Buscar", null, new { @class = "btn btn-info" })
+    @Html.ActionLink("Buscar por Fecha de Vencimiento", "BuscarPorFecha", null, new { @class = "btn btn-info" })
+</p>
+<table class="table table-striped table-bordered">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.NombreProducto)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Categoria.NombreCategoria)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Proveedor.NombreProveedor)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.CantidadPorUnidad)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.PrecioUnidad)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.UnidadesEnExistencia)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.FechaVenc)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.NombreProducto)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Categoria.NombreCategoria)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Proveedor.NombreProveedor)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.CantidadPorUnidad)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.PrecioUnidad)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.UnidadesEnExistencia)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.FechaVenc)
+        </td>
+        <td>
+            @Html.ActionLink("Editar", "Edit", new { id=item.IdProducto }, new { @class = "btn btn-warning btn-sm" }) |
+            @Html.ActionLink("Detalles", "Details", new { id=item.IdProducto }, new { @class = "btn btn-info btn-sm" }) |
+            @Html.ActionLink("Eliminar", "Delete", new { id=item.IdProducto }, new { @class = "btn btn-danger btn-sm" })
+        </td>
+    </tr>
+}
+
+</table>
