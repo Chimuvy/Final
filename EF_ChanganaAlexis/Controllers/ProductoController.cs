@@ -2,9 +2,9 @@ using System.Data.Entity;
 using System.Linq;
 using System.Net;
 using System.Web.Mvc;
-using EF_apellidosynombre.Models;
+using EF_ChanganaAlexis.Models;
 
-namespace EF_apellidosynombre.Controllers
+namespace EF_ChanganaAlexis.Controllers
 {
     public class ProductoController : Controller
     {

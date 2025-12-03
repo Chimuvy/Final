@@ -2,7 +2,7 @@ using System;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace EF_apellidosynombre.Models
+namespace EF_ChanganaAlexis.Models
 {
     public class Producto
     {
